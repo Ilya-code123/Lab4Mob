@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/homeFragment">
+
+    <fragment
+        android:id="@+id/homeFragment"
+        android:name="com.example.city.ui.HomeFragment"
+        android:label="Главная"
+        tools:layout="@layout/fragment_home">
+        <action
+            android:id="@+id/action_homeFragment_to_detailFragment"
+            app:destination="@id/detailFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/attractionsFragment"
+        android:name="com.example.city.ui.CategoryFragment"
+        android:label="Достопримечательности">
+        <argument
+            android:name="category"
+            app:argType="string"
+            android:defaultValue="Достопримечательности" />
+        <action
+            android:id="@+id/action_attractionsFragment_to_detailFragment"
+            app:destination="@id/detailFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/restaurantsFragment"
+        android:name="com.example.city.ui.CategoryFragment"
+        android:label="Рестораны">
+        <argument
+            android:name="category"
+            app:argType="string"
+            android:defaultValue="Рестораны" />
+        <action
+            android:id="@+id/action_restaurantsFragment_to_detailFragment"
+            app:destination="@id/detailFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/parksFragment"
+        android:name="com.example.city.ui.CategoryFragment"
+        android:label="Парки">
+        <argument
+            android:name="category"
+            app:argType="string"
+            android:defaultValue="Парки" />
+        <action
+            android:id="@+id/action_parksFragment_to_detailFragment"
+            app:destination="@id/detailFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/museumsFragment"
+        android:name="com.example.city.ui.CategoryFragment"
+        android:label="Музеи">
+        <argument
+            android:name="category"
+            app:argType="string"
+            android:defaultValue="Музеи" />
+        <action
+            android:id="@+id/action_museumsFragment_to_detailFragment"
+            app:destination="@id/detailFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/aboutFragment"
+        android:name="com.example.city.ui.AboutFragment"
+        android:label="О приложении"
+        tools:layout="@layout/fragment_about" />
+
+    <fragment
+        android:id="@+id/settingsFragment"
+        android:name="com.example.city.ui.SettingsFragment"
+        android:label="Настройки"
+        tools:layout="@layout/fragment_settings" />
+
+    <fragment
+        android:id="@+id/detailFragment"
+        android:name="com.example.city.ui.DetailFragment"
+        android:label="Детали"
+        tools:layout="@layout/fragment_detail">
+        <argument
+            android:name="recommendationId"
+            app:argType="integer" />
+    </fragment>
+
+</navigation>
